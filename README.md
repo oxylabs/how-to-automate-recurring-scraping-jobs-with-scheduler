@@ -320,7 +320,7 @@ payload = json.dumps({"active": True})
 
 ## Wrapping up
 
-You can try Scheduler’s functionality with a one-week free trial of our [<u>Scraper APIs</u>](https://oxylabs.io/products/scraper-api?utm_source=github&utm_medium=referral&utm_content=how-to-automate-recurring-scraping-jobs-with-scheduler&groupid=877).
+You can try Scheduler’s functionality with our [<u>Scraper APIs</u>](https://oxylabs.io/products/scraper-api?utm_source=github&utm_medium=referral&utm_content=how-to-automate-recurring-scraping-jobs-with-scheduler&groupid=877). To evaluate our products before purchasing, you may request a free trial by submitting an inquiry. Free trials are subject to approval and involve no upfront commitment.
 
 Be cautious about the service bills when setting extensive schedules. Make sure to test a job with a few items and limited repeats to ensure you get the expected result. Once verified, stop the test schedule and create a new, scaled-up schedule. 
 
