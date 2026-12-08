@@ -21,6 +21,25 @@ Based on your input, Scheduler:
 - Uploads data to a cloud storage bucket.
 - Notifies once a job is done.
 
+- [What is Scheduler?](#what-is-scheduler)
+- [Practical use cases](#practical-use-cases)
+- [Why choose Oxylabs?](#why-choose-oxylabs)
+- [FAQ](#faq)
+- [Learn more](#learn-more)
+- [Contacts](#contacts)
+
+## What is Scheduler?
+
+Scheduler is the Oxylabs feature for automating recurring scraping jobs: instead of sending the same
+payload yourself every morning, you register it once with a `cron` expression and the API runs it on
+that cadence and delivers the results where you ask.
+
+A schedule holds a list of job payloads, a cron string and an end time. From there the API owns the
+timing, the retries and the delivery — to a callback URL, to cloud storage, or waiting for you to
+collect. The sections below create a schedule, read its state, and deactivate it again.
+
+> **Before you start:** Web Scraper API is currently available to existing customers only — the documentation now lists it as *Web Scraper API (Classic)*. This guide is kept for customers who already use it. If you are new to Oxylabs, start with [Web API](https://oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=how-to-automate-recurring-scraping-jobs-with-scheduler&groupid=877) and the [Web API documentation](https://developers.oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=how-to-automate-recurring-scraping-jobs-with-scheduler&groupid=877) instead.
+
 ## How does Scheduler work?
 
 To create a schedule, define three points:
@@ -325,3 +344,59 @@ You can try Scheduler’s functionality with our [<u>Scraper APIs</u>](https://o
 Be cautious about the service bills when setting extensive schedules. Make sure to test a job with a few items and limited repeats to ensure you get the expected result. Once verified, stop the test schedule and create a new, scaled-up schedule. 
 
 If you have questions about the process, contact us at support@oxylabs.io or via the live chat on our [<u>homepage</u>](https://oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=how-to-automate-recurring-scraping-jobs-with-scheduler&groupid=877).
+
+## Practical use cases
+
+| Use case | A sensible cadence |
+| --- | --- |
+| Daily price and stock tracking across a catalogue | Once a night, one job per product URL |
+| Search-ranking monitoring | Every morning, the same keywords and locations |
+| Availability checks on a short list of pages | Hourly, with a callback so you hear about changes at once |
+| Weekly competitor snapshots | One run a week, written straight to cloud storage |
+| Seasonal campaigns | A schedule with an `end_time`, so it stops on its own |
+| Feeding a warehouse | Scheduled runs with callbacks, so the pipeline is pushed to rather than polling |
+
+## Why choose Oxylabs?
+
+- **Access handled for you:** JavaScript rendering, proxy rotation and traffic challenges are the service's problem, not your code's.
+- **Built for scale:** the same infrastructure behind millions of daily requests, with a 195+ country proxy pool underneath.
+- **Output you can use:** Markdown, HTML, structured JSON or a screenshot, chosen per request.
+- **Pay for results, not attempts:** you are charged for successfully delivered results — see [pricing](https://oxylabs.io/products/web-api/scrape/pricing?utm_source=github&utm_medium=referral&utm_content=how-to-automate-recurring-scraping-jobs-with-scheduler&groupid=877).
+- **Support around the clock:** 24/7 support, trusted by 15,000+ clients globally.
+
+## FAQ
+
+### How often can a schedule run?
+
+As often as a `cron` expression allows. Test with a small item list first — the Wrapping up section
+warns about the bill before you point a frequent schedule at a large catalogue.
+
+### How do I get the results?
+
+Three ways, all shown above: collect them yourself, have them pushed to a callback URL, or write
+them directly to cloud storage.
+
+### Can I change a schedule after creating it?
+
+You can deactivate and reactivate one, and read its state at any time — both are covered above. For
+a different payload or cadence, create a new schedule.
+
+### Does a schedule stop on its own?
+
+Only if you give it an `end_time`. Without one it keeps running until you deactivate it.
+
+### What happens if a scheduled run fails?
+
+It is reported in the schedule's job information, so a failing run shows up when you query state
+rather than disappearing quietly.
+
+## Learn more
+
+- [Web API documentation](https://developers.oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=how-to-automate-recurring-scraping-jobs-with-scheduler&groupid=877)
+- [Pricing](https://oxylabs.io/products/web-api/scrape/pricing?utm_source=github&utm_medium=referral&utm_content=how-to-automate-recurring-scraping-jobs-with-scheduler&groupid=877)
+- [Integrations and code examples](https://oxylabs.io/resources/integrations?utm_source=github&utm_medium=referral&utm_content=how-to-automate-recurring-scraping-jobs-with-scheduler&groupid=877)
+- [Oxylabs Dashboard](https://dashboard.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=how-to-automate-recurring-scraping-jobs-with-scheduler&groupid=877)
+
+## Contacts
+
+If you have questions or need support, reach out at [support@oxylabs.io](mailto:support@oxylabs.io), through live chat on the [Oxylabs Dashboard](https://dashboard.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=how-to-automate-recurring-scraping-jobs-with-scheduler&groupid=877), or join our [Discord community](https://discord.gg/Pds3gBmKMH). You can also watch on [YouTube](https://www.youtube.com/@oxylabs) and follow Oxylabs on [GitHub](https://github.com/oxylabs). For enterprise inquiries, contact your dedicated account manager.
